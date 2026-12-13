@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D トランプタワー | Webゲーム</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+  </div>
+
+  <header class="hud-top">
+    <div class="hud-left">
+      <a class="icon-btn" href="../../">← 一覧へ</a>
+      <div class="pill">
+        <div class="stat-group">
+          <div class="stat-item">
+            <span class="stat-label">段数</span>
+            <span id="stat-floor" class="stat-val">1</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">スコア</span>
+            <span id="stat-score" class="stat-val">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">ベスト</span>
+            <span id="stat-best" class="stat-val">0</span>
+          </div>
+        </div>
+        <div class="stability-wrap">
+          <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:#cbd5e1;">
+            <span>安定度</span>
+            <span id="stat-stability">100%</span>
+          </div>
+          <div class="stability-bar-bg">
+            <div id="stability-bar" class="stability-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <button id="reset-cam-btn" class="icon-btn" type="button">🎥 視点リセット</button>
+      <button id="mute-btn" class="icon-btn" type="button">🔊 効果音</button>
+    </div>
+  </header>
+
+  <div id="feedback-toast" role="status" aria-live="polite"></div>
+
+  <footer class="hud-bottom">
+    <div class="controls-row">
+      <button id="drop-btn" class="drop-btn" type="button" disabled>カードを置く (Space)</button>
+    </div>
+    <p class="hint-text">画面タップ / Spaceキーで配置 ・ ドラッグで視点回転 ・ ホイールで拡大縮小</p>
+  </footer>
+
+  <div id="start-overlay" class="overlay">
+    <div class="modal">
+      <h1>🃏 3D トランプタワー</h1>
+      <p>
+        左右に揺れるトランプを、緑のガイドに合わせてタイミングよく配置しよう！<br />
+        ズレが大きいと安定度が下がり、0%になるとタワーが崩れます。
+      </p>
+      <button id="start-btn" class="primary-cta" type="button">タワーを積み始める</button>
+    </div>
+  </div>
+
+  <div id="gameover-overlay" class="overlay hidden">
+    <div class="modal">
+      <h1>タワー崩壊！</h1>
+      <p>バランスを崩してカードが散らばってしまいました。</p>
+      <div class="modal-stats">
+        <div class="modal-stat-box">
+          <span>完成した段数</span>
+          <strong id="final-floor">0 段</strong>
+        </div>
+        <div class="modal-stat-box">
+          <span>今回のスコア</span>
+          <strong id="final-score">0</strong>
+        </div>
+      </div>
+      <button id="retry-btn" class="primary-cta" type="button">もう一度積む</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="./tower-layout.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./cards.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Web Games — 自作ブラウザゲーム集</title>
+  <link rel="stylesheet" href="./portal.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">ARCADE</span>
+        <h1>My Web Games</h1>
+      </div>
+      <p class="subtitle">HTML / CSS / JavaScript で作った自作ブラウザゲームまとめ</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div id="tag-filters" class="tag-filters" aria-label="タグで絞り込み"></div>
+      <span id="game-count" class="game-count"></span>
+    </div>
+    <section id="games-grid" class="games-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Powered by Cloudflare Workers Static Assets</p>
+    </div>
+  </footer>
+
+  <script src="./portal.js" type="module"></script>
+</body>
+</html>

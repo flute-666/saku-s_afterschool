@@ -1,0 +1,4 @@
+# 特定のゲームで SharedArrayBuffer (COOP/COEP) が必要になった場合のみ以下のように指定します
+# /games/unity-or-godot-game/*
+#   Cross-Origin-Opener-Policy: same-origin
+#   Cross-Origin-Embedder-Policy: require-corp
